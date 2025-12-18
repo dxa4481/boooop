@@ -215,6 +215,7 @@ func (d *ociDownloader) buildHTTPTransport(cfg builtin.OCIDownloadConfig) *http.
 	httpTransport := cleanhttp.DefaultTransport()
 	if cfg.InsecureSkipTLSVerify {
 		httpTransport.TLSClientConfig = &tls.Config{
+			MinVersion:         tls.VersionTLS12,
 			InsecureSkipVerify: true, // nolint: gosec
 		}
 	}

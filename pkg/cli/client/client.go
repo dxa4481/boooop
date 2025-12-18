@@ -62,6 +62,7 @@ func GetClient(
 	if insecureTLS {
 		transport := cleanhttp.DefaultTransport()
 		transport.TLSClientConfig = &tls.Config{
+			MinVersion:         tls.VersionTLS12,
 			InsecureSkipVerify: true, // nolint: gosec
 		}
 		httpClient.Transport = transport
