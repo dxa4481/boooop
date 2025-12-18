@@ -9,7 +9,7 @@ import (
 	"net"
 	"net/http"
 	"os"
-	"path/filepath"
+	"path"
 	"strings"
 	"time"
 
@@ -289,14 +289,17 @@ func newDashboardRequestHandler() (http.HandlerFunc, error) {
 			return
 		}
 
-		path := filepath.Clean(req.URL.Path)
-		if path == "/" {
+		// Use path.Clean (not filepath.Clean) for URL paths to ensure
+		// consistent forward slash handling and prevent path traversal.
+		// The embedded filesystem provides additional sandboxing.
+		cleanPath := path.Clean(req.URL.Path)
+		if cleanPath == "/" {
 			httputil.SetNoCacheHeaders(w)
 			http.ServeFileFS(w, req, uiFS, indexHTML)
 			return
 		}
 
-		f, err := uiFS.Open(strings.TrimPrefix(path, "/"))
+		f, err := uiFS.Open(strings.TrimPrefix(cleanPath, "/"))
 		if f != nil {
 			defer f.Close()
 		}

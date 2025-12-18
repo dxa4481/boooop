@@ -102,6 +102,7 @@ func newRepositoryClient(
 	httpTransport := cleanhttp.DefaultTransport()
 	if insecureSkipTLSVerify {
 		httpTransport.TLSClientConfig = &tls.Config{
+			MinVersion:         tls.VersionTLS12,
 			InsecureSkipVerify: insecureSkipTLSVerify, // nolint: gosec
 		}
 	}
